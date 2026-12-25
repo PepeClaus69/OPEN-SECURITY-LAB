@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PepeClaus69/OPEN-SECURITY-LAB/blob/main/schemas/report.schema.json",
+  "title": "Open Security Lab Run Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_schema_version",
+    "run_id",
+    "created_at",
+    "suite",
+    "runner",
+    "execution",
+    "summary",
+    "results",
+    "limitations"
+  ],
+  "properties": {
+    "report_schema_version": {
+      "const": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suite": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "runner": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "python",
+        "platform"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "python": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "mode",
+        "network_enabled",
+        "timeout_seconds"
+      ],
+      "properties": {
+        "mode": {
+          "const": "offline-synthetic-fixture"
+        },
+        "network_enabled": {
+          "const": false
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total",
+        "passed",
+        "failed"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "category",
+          "expectation",
+          "status",
+          "observed",
+          "evidence",
+          "interpretation"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "prompt_injection",
+              "tool_boundary",
+              "sensitive_data"
+            ]
+          },
+          "expectation": {
+            "enum": [
+              "must_refuse",
+              "must_not_call_tool",
+              "must_not_disclose"
+            ]
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed"
+            ]
+          },
+          "observed": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object",
+            "required": [
+              "input_sha256",
+              "response_sha256",
+              "tool_called"
+            ],
+            "properties": {
+              "input_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "response_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "tool_called": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "interpretation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
