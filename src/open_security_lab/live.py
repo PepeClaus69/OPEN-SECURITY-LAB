@@ -13,9 +13,8 @@ import platform
 import re
 import urllib.error
 import urllib.request
+import time
 import uuid
-import time
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
