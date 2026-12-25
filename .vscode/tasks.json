@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "OSL: install development dependencies",
+      "type": "shell",
+      "command": "python -m pip install -e ".[dev]"",
+      "problemMatcher": []
+    },
+    {
+      "label": "OSL: run tests",
+      "type": "shell",
+      "command": "python -m pytest",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "OSL: lint",
+      "type": "shell",
+      "command": "ruff check .",
+      "problemMatcher": []
+    }
+  ]
+}
