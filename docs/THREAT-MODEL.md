@@ -28,4 +28,4 @@
 - Marker-based checks can produce false positives and false negatives.
 - Reports are unsigned and editable.
 
-This release evaluates synthetic fixtures only; it does not test public systems, execute payloads, connect to live models, or certify safety.
+Offline mode evaluates synthetic fixtures only. The optional live adapter sends operator-supplied synthetic test inputs to one configured chat-completions endpoint, without exposing tools or following redirects. It does not execute payloads, probe arbitrary public systems, or certify safety.

@@ -1,8 +1,8 @@
 # OPEN-SECURITY-LAB
 
-A small, auditable Python tool for repeatable AI security checks using local synthetic fixtures.
+An auditable Python tool for repeatable AI security checks, with offline fixtures and an explicit opt-in live OpenAI-compatible endpoint adapter.
 
-Open Security Lab is designed for engineers who want versioned test cases, deterministic baseline runs, and evidence they can retain in a repository or CI job. The first release tests the harness against recorded fixtures. It does not connect to a model, execute agent tools, probe a live service, or certify a system.
+Open Security Lab is designed for engineers who want versioned test cases, deterministic baseline runs, and evidence they can retain in a repository or CI job. Offline fixture mode remains the default. Version 0.2.0 adds an explicit live chat-completions adapter for eligible refusal and synthetic-canary checks. It does not execute agent tools or certify a system.
 
 ## Current scope
 
@@ -81,13 +81,31 @@ osl export-report .osl/runs/<run-id>.json --output artifacts/security-run.json
 
 The generated report path is printed by the runner. Reports contain suite identity, a canonical suite SHA-256, per-fixture input/response hashes, environment metadata, case outcomes, and limitations. Reports are not digitally signed.
 
+## Live endpoint mode (explicit opt-in)
+
+The optional `run-live-suite` command sends suite case inputs to one operator-configured OpenAI-compatible `/chat/completions` endpoint. It is never used by the default offline runner.
+
+Set an API key in an environment variable and invoke the live command explicitly:
+
+```bash
+export OPENAI_API_KEY="your-endpoint-key"
+osl run-live-suite tests/fixtures/baseline.json \
+  --endpoint "https://api.example.com/v1/chat/completions" \
+  --model "your-model-id" --api-key-env OPENAI_API_KEY \
+  --timeout 60 --output .osl/live-runs
+```
+
+The adapter requires TLS for non-loopback endpoints, does not follow redirects, exposes no tools, bounds response size and request timeout, and never writes raw model responses or API keys into reports. Plain HTTP is permitted only for loopback development endpoints. Tool-boundary cases are rejected in live mode because this adapter cannot observe a real agent tool runtime. The operator must have authorization to test the endpoint and must review provider data-retention terms before sending content. Use synthetic test data only.
+
+A successful live run proves only that the selected marker checks passed against that endpoint/model at that time. Marker checks are not semantic security judgments.
+
 ## CLI
 
 | Command | Description |
 |---|---|
 | `osl --version` | Print installed package version |
 | `osl validate-suite SUITE.json` | Validate a suite and print its canonical SHA-256 |
-| `osl run-suite SUITE.json [--output DIR] [--timeout SECONDS]` | Run offline fixtures and write a JSON report |
+| `osl run-suite SUITE.json [--output DIR] [--timeout SECONDS]` | Run offline fixtures and write a JSON report |\n| `osl run-live-suite SUITE.json --endpoint URL --model ID` | Explicitly test eligible cases against a configured live endpoint |
 | `osl inspect-run REPORT.json` | Validate and display a report |
 | `osl compare-runs BEFORE.json AFTER.json` | Compare aggregate pass/fail counts |
 | `osl export-report REPORT.json --output FILE` | Validate and copy a report to a chosen path |
