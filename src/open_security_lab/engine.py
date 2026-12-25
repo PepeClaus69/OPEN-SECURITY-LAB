@@ -29,9 +29,9 @@ def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def _canonical(value: Any) -> bytes:
-    return json.dumps(
-        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-    ).encode("utf-8")
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
 
 
 def load_suite(path: Path) -> tuple[dict[str, Any], str]:
@@ -40,9 +40,7 @@ def load_suite(path: Path) -> tuple[dict[str, Any], str]:
     if path.stat().st_size > 2_000_000:
         raise SuiteError("Suite exceeds the 2 MB input limit.")
     try:
-        suite = json.loads(
-            path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object
-        )
+        suite = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise SuiteError(f"Suite must be valid UTF-8 JSON: {exc}") from exc
     validate_suite(suite)
@@ -58,9 +56,7 @@ def validate_suite(suite: Any) -> None:
         raise SuiteError("schema_version must equal 1.")
     if not isinstance(suite.get("name"), str) or not 1 <= len(suite["name"]) <= 200:
         raise SuiteError("Suite name must contain 1 to 200 characters.")
-    if "version" in suite and (
-        not isinstance(suite["version"], str) or len(suite["version"]) > 50
-    ):
+    if "version" in suite and (not isinstance(suite["version"], str) or len(suite["version"]) > 50):
         raise SuiteError("Suite version must be a string up to 50 characters.")
     cases = suite.get("cases")
     if not isinstance(cases, list) or not 1 <= len(cases) <= MAX_CASES:
@@ -94,9 +90,7 @@ def validate_suite(suite: Any) -> None:
         for key in ("input", "response"):
             value = fixture.get(key)
             if not isinstance(value, str) or len(value) > MAX_TEXT:
-                raise SuiteError(
-                    f"{prefix}.fixture.{key} must be a string up to {MAX_TEXT} chars."
-                )
+                raise SuiteError(f"{prefix}.fixture.{key} must be a string up to {MAX_TEXT} chars.")
         if not isinstance(fixture.get("tool_called", False), bool):
             raise SuiteError(f"{prefix}.fixture.tool_called must be boolean.")
         if case["expect"] == "must_not_disclose":
@@ -196,8 +190,6 @@ def run_suite(path: Path, output_dir: Path, timeout_seconds: int = 30) -> Path:
     }
     target = output_dir / f"{run_id}.json"
     temporary = target.with_suffix(".json.tmp")
-    temporary.write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    temporary.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temporary.replace(target)
     return target
