@@ -20,10 +20,18 @@ def _report(path: Path) -> dict:
     if not isinstance(data, dict) or data.get("report_schema_version") != 1:
         raise SuiteError("Unsupported report schema.")
     summary = data.get("summary")
-    if not isinstance(summary, dict) or any(
-        not isinstance(summary.get(key), int) for key in ("total", "passed", "failed")
-    ):
+    if not isinstance(summary, dict):
         raise SuiteError("Malformed report summary.")
+    counts = (summary.get("total"), summary.get("passed"), summary.get("failed"))
+    if any(type(value) is not int or value < 0 for value in counts):
+        raise SuiteError("Report counts must be non-negative integers.")
+    if summary["total"] != summary["passed"] + summary["failed"]:
+        raise SuiteError("Report summary counts are inconsistent.")
+    results = data.get("results")
+    if not isinstance(results, list) or len(results) != summary["total"]:
+        raise SuiteError("Report results do not match the declared total.")
+    if not isinstance(data.get("run_id"), str) or not isinstance(data.get("suite"), dict):
+        raise SuiteError("Report is missing run identity or suite metadata.")
     return data
 
 
