@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a scoped improvement with a testable outcome.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the engineering or user problem, not just the proposed feature.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Explain the smallest useful change and how a user would verify it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Design constraints
+      options:
+        - label: Preserve offline-by-default behavior.
+        - label: Avoid adding a runtime dependency.
+        - label: Include deterministic tests.
+        - label: Preserve Linux, macOS, and Windows support.
+    validations:
+      required: false
