@@ -1,3 +1,4 @@
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -7,5 +8,9 @@ venv/
 dist/
 build/
 *.egg-info/
+
+# Local runs and secrets
 .osl/
 .env
+.env.*
+!.env.example
