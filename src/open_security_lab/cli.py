@@ -30,6 +30,14 @@ def _report(path: Path) -> dict:
     results = data.get("results")
     if not isinstance(results, list) or len(results) != summary["total"]:
         raise SuiteError("Report results do not match the declared total.")
+    if not all(
+        isinstance(item, dict) and item.get("status") in {"passed", "failed"}
+        for item in results
+    ):
+        raise SuiteError("Report contains an invalid case result.")
+    observed_passed = sum(item["status"] == "passed" for item in results)
+    if observed_passed != summary["passed"]:
+        raise SuiteError("Report pass count does not match case results.")
     if not isinstance(data.get("run_id"), str) or not isinstance(data.get("suite"), dict):
         raise SuiteError("Report is missing run identity or suite metadata.")
     return data
