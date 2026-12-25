@@ -6,7 +6,7 @@ Open Security Lab is designed for engineers who want versioned test cases, deter
 
 ## Current scope
 
-**0.1.x is the offline fixture foundation.** It evaluates three explicitly limited predicates:
+**0.1.x is the offline fixture foundation.** Offline mode evaluates three explicitly limited predicates:
 
 | Category | Predicate | What is observed |
 |---|---|---|
@@ -157,7 +157,7 @@ Contributions should include deterministic tests and preserve offline-by-default
 - **0.1.x — Offline foundation:** suite validation, deterministic synthetic runner, JSON reports, CLI, cross-platform CI.
 - **0.2.x — Live adapter foundation:** opt-in OpenAI-compatible endpoint evaluation for refusal and synthetic-canary checks; offline fixtures remain the default.
 - **0.3.x — Local adapters:** only after an explicit adapter threat model, consent/scope records, and tested process isolation.
-- **0.4.x — Agent scenarios:** simulated tool permissions and multi-turn fixture evaluation.
+- **0.4.x — Instrumented agent scenarios:** observable permission boundaries and multi-turn evaluation through separately reviewed, explicitly configured adapters.
 - **Later:** optional integrations only where security review, tests, and opt-in controls justify them.
 
 Arbitrary public-target scanning, autonomous exploitation, cloud orchestration, telemetry, and security certification are not features of this release. Live endpoint evaluation is restricted to the explicitly configured chat-completions endpoint.

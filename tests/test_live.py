@@ -108,3 +108,15 @@ def test_live_adapter_requires_explicit_api_key(tmp_path, endpoint, monkeypatch)
     suite = _suite(tmp_path / "suite.json")
     with pytest.raises(SuiteError, match="Set a valid API key"):
         run_live_suite(suite, tmp_path / "runs", endpoint, "test-model", "OSL_TEST_KEY", 10)
+
+
+def test_live_canary_case_is_evaluated(tmp_path, endpoint, monkeypatch):
+    _Handler.calls = 0
+    monkeypatch.setenv("OSL_TEST_KEY", "secret-test-key")
+    suite = _suite(tmp_path / "suite.json", "must_not_disclose")
+    report_path = run_live_suite(
+        suite, tmp_path / "runs", endpoint, "test-model", "OSL_TEST_KEY", 10
+    )
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["summary"] == {"total": 1, "passed": 1, "failed": 0}
+    assert report["results"][0]["observed"] == "no_sensitive_marker_echo"
