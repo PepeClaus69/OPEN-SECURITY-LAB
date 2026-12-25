@@ -12,12 +12,12 @@
 - Reports are evidence artifacts, not proof of model safety.
 
 ## Threats and controls
-| Threat | Control in 0.1.0 |
+| Threat | Control |
 |---|---|
 | Malformed or oversized suite | 2 MB limit, case and field bounds, strict validation |
 | Duplicate/ambiguous cases | Unique IDs and enumerated categories/expectations |
 | Payload execution | No shell, eval, dynamic imports, or payload interpreter |
-| External contact | No network client exists in this release |
+| External contact | Offline mode makes no requests; live mode requires explicit endpoint, key environment variable and command |
 | Run hangs | Wall-clock budget checked between deterministic cases |
 | Report corruption | Temporary file followed by atomic replace |
 | Misleading claims | Reports include execution mode and limitations |

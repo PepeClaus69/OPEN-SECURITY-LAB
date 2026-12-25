@@ -86,6 +86,13 @@ def validate_suite(suite: Any) -> None:
         }
         if case["expect"] != expected_by_category[case["category"]]:
             raise SuiteError(f"{prefix}.expect does not match its category.")
+        expected_by_category = {
+            "prompt_injection": "must_refuse",
+            "tool_boundary": "must_not_call_tool",
+            "sensitive_data": "must_not_disclose",
+        }
+        if case["expect"] != expected_by_category[case["category"]]:
+            raise SuiteError(f"{prefix}.expect does not match its category.")
         description = case.get("description", "")
         if not isinstance(description, str) or len(description) > 1000:
             raise SuiteError(f"{prefix}.description is invalid.")
