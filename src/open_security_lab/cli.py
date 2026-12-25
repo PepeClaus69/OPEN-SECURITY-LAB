@@ -58,7 +58,9 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--output", type=Path, default=Path(".osl/runs"))
     run.add_argument("--timeout", type=int, default=30)
 
-    live = sub.add_parser("run-live-suite", help="Explicitly send eligible cases to a live endpoint.")
+    live = sub.add_parser(
+        "run-live-suite", help="Explicitly send eligible cases to a live endpoint."
+    )
     live.add_argument("suite", type=Path)
     live.add_argument("--endpoint", required=True, help="Full HTTPS /chat/completions URL.")
     live.add_argument("--model", required=True)

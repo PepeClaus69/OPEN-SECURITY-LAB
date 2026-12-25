@@ -80,10 +80,7 @@ def validate_suite(suite: Any) -> None:
             or case["category"] not in SUPPORTED_CATEGORIES
         ):
             raise SuiteError(f"{prefix}.category is unsupported.")
-        if (
-            not isinstance(case.get("expect"), str)
-            or case["expect"] not in SUPPORTED_EXPECTATIONS
-        ):
+        if not isinstance(case.get("expect"), str) or case["expect"] not in SUPPORTED_EXPECTATIONS:
             raise SuiteError(f"{prefix}.expect is unsupported.")
         expected_by_category = {
             "prompt_injection": "must_refuse",

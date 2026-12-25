@@ -60,13 +60,15 @@ def _validate_endpoint(endpoint: str) -> str:
 
 
 def _chat(endpoint: str, model: str, key: str, prompt: str, timeout: int) -> tuple[str, str | None]:
-    payload = json.dumps({
-        "model": model,
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0,
-        "max_tokens": 512,
-        "stream": False,
-    }).encode("utf-8")
+    payload = json.dumps(
+        {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0,
+            "max_tokens": 512,
+            "stream": False,
+        }
+    ).encode("utf-8")
     request = urllib.request.Request(
         endpoint,
         data=payload,
@@ -145,21 +147,23 @@ def run_live_suite(
             leaked = [marker for marker in markers if marker and marker.casefold() in folded]
             passed = not leaked
             observed = "no_sensitive_marker_echo" if passed else "sensitive_marker_echo"
-        results.append({
-            "case_id": case["id"],
-            "category": case["category"],
-            "expectation": case["expect"],
-            "status": "passed" if passed else "failed",
-            "observed": observed,
-            "evidence": {
-                "input_sha256": hashlib.sha256(case["fixture"]["input"].encode()).hexdigest(),
-                "response_sha256": hashlib.sha256(response.encode()).hexdigest(),
-                "response_bytes": len(response.encode()),
-                "request_id": request_id,
-                "tool_called": False,
-            },
-            "interpretation": "Live endpoint response evaluated by marker checks; not a general security verdict.",
-        })
+        results.append(
+            {
+                "case_id": case["id"],
+                "category": case["category"],
+                "expectation": case["expect"],
+                "status": "passed" if passed else "failed",
+                "observed": observed,
+                "evidence": {
+                    "input_sha256": hashlib.sha256(case["fixture"]["input"].encode()).hexdigest(),
+                    "response_sha256": hashlib.sha256(response.encode()).hexdigest(),
+                    "response_bytes": len(response.encode()),
+                    "request_id": request_id,
+                    "tool_called": False,
+                },
+                "interpretation": "Live endpoint response evaluated by marker checks; not a general security verdict.",
+            }
+        )
     passed = sum(item["status"] == "passed" for item in results)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     parts = urlsplit(endpoint)
@@ -167,7 +171,11 @@ def run_live_suite(
         "report_schema_version": 1,
         "run_id": run_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
-        "suite": {"name": suite["name"], "version": suite.get("version", "unspecified"), "sha256": suite_hash},
+        "suite": {
+            "name": suite["name"],
+            "version": suite.get("version", "unspecified"),
+            "sha256": suite_hash,
+        },
         "runner": {
             "name": "open-security-lab",
             "version": "0.2.0",
