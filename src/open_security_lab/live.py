@@ -11,9 +11,9 @@ import json
 import os
 import platform
 import re
+import time
 import urllib.error
 import urllib.request
-import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
