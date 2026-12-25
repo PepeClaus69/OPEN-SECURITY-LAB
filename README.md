@@ -70,7 +70,7 @@ These checks validate the harness and fixture behavior. They do **not** establis
 - No network client or live-target integration is shipped.
 - Suite text is never passed to a shell, `eval`, or dynamic importer.
 - Inputs are bounded and validated before execution.
-- See [Threat Model](docs/THREAT-MODEL.md), [Safety Policy](docs/SAFETY-POLICY.md), and [Adapter Contract](docs/ADAPTER-CONTRACT.md).
+- See [Threat Model](docs/THREAT-MODEL.md), [Safety Policy](docs/SAFETY-POLICY.md), [Adapter Contract](docs/ADAPTER-CONTRACT.md), and [Security Policy](SECURITY.md). The machine-readable suite contract is in [schemas/suite.schema.json](schemas/suite.schema.json).
 
 ## Roadmap
 
