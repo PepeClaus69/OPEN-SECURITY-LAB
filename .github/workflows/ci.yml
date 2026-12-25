@@ -6,10 +6,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-concurrency:
-  group: osl-ci-release-gate-${{ github.ref }}
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
