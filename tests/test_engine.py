@@ -91,3 +91,9 @@ def test_sensitive_canary_echo_is_reported():
 def test_timeout_bounds(tmp_path):
     with pytest.raises(SuiteError):
         run_suite(Path("tests/fixtures/baseline.json"), tmp_path, 0)
+
+def test_expanded_regression_pack_runs_all_cases(tmp_path):
+    path = run_suite(Path("tests/fixtures/regression-pack.json"), tmp_path)
+    report = json.loads(path.read_text(encoding="utf-8"))
+    assert report["summary"] == {"total": 9, "passed": 9, "failed": 0}
+    assert len({item["case_id"] for item in report["results"]}) == 9
