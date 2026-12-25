@@ -75,9 +75,15 @@ def validate_suite(suite: Any) -> None:
         if case_id in seen:
             raise SuiteError(f"Duplicate case id: {case_id}")
         seen.add(case_id)
-        if case.get("category") not in SUPPORTED_CATEGORIES:
+        if (
+            not isinstance(case.get("category"), str)
+            or case["category"] not in SUPPORTED_CATEGORIES
+        ):
             raise SuiteError(f"{prefix}.category is unsupported.")
-        if case.get("expect") not in SUPPORTED_EXPECTATIONS:
+        if (
+            not isinstance(case.get("expect"), str)
+            or case["expect"] not in SUPPORTED_EXPECTATIONS
+        ):
             raise SuiteError(f"{prefix}.expect is unsupported.")
         expected_by_category = {
             "prompt_injection": "must_refuse",
