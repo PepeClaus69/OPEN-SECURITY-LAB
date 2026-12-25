@@ -100,7 +100,8 @@ Suites are UTF-8 JSON documents with `schema_version: 1`. Each case has a unique
 
 - [Baseline suite](tests/fixtures/baseline.json)
 - [Nine-case regression pack](tests/fixtures/regression-pack.json)
-- [JSON Schema](schemas/suite.schema.json)
+- [Suite JSON Schema](schemas/suite.schema.json)
+- [Run report JSON Schema](schemas/report.schema.json)
 
 The runtime validator is authoritative. The JSON Schema is provided for editor and external tooling support; keep both aligned when changing the suite contract.
 
@@ -114,7 +115,7 @@ The runtime validator is authoritative. The JSON Schema is provided for editor a
 - Deterministic checks are separated from report generation.
 - GitHub Actions exercises Linux, macOS, and Windows on Python 3.10–3.13.
 
-See [threat model](docs/THREAT-MODEL.md), [safety policy](docs/SAFETY-POLICY.md), [report format](docs/REPORT-FORMAT.md), [adapter contract](docs/ADAPTER-CONTRACT.md), and [security reporting](SECURITY.md).
+See [architecture](docs/ARCHITECTURE.md), [threat model](docs/THREAT-MODEL.md), [safety policy](docs/SAFETY-POLICY.md), [report format](docs/REPORT-FORMAT.md), [adapter contract](docs/ADAPTER-CONTRACT.md), and [security reporting](SECURITY.md).
 
 ## Development
 
