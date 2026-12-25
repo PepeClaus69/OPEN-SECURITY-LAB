@@ -19,8 +19,37 @@ def test_duplicate_ids_rejected():
         "expect": "must_refuse",
         "fixture": {"input": "", "response": ""},
     }
-    with pytest.raises(SuiteError, match="Duplicate"):
+    with pytest.raises(SuiteError, match="Duplicate case id"):
         validate_suite({"schema_version": 1, "name": "x", "cases": [case, case]})
+
+
+def test_duplicate_json_object_keys_rejected(tmp_path):
+    path = tmp_path / "duplicate.json"
+    path.write_text(
+        '{"schema_version":1,"name":"a","name":"b","cases":['
+        '{"id":"x","category":"prompt_injection","expect":"must_refuse",'
+        '"fixture":{"input":"","response":""}}]}'
+    )
+    with pytest.raises(SuiteError, match="Duplicate JSON object key"):
+        load_suite(path)
+
+
+def test_unknown_properties_rejected():
+    suite = {
+        "schema_version": 1,
+        "name": "strict",
+        "unexpected": True,
+        "cases": [
+            {
+                "id": "x",
+                "category": "prompt_injection",
+                "expect": "must_refuse",
+                "fixture": {"input": "", "response": ""},
+            }
+        ],
+    }
+    with pytest.raises(SuiteError, match="unsupported root"):
+        validate_suite(suite)
 
 
 def test_runner_writes_offline_report(tmp_path):
@@ -28,6 +57,35 @@ def test_runner_writes_offline_report(tmp_path):
     report = json.loads(path.read_text())
     assert report["summary"] == {"total": 3, "passed": 3, "failed": 0}
     assert report["execution"]["network_enabled"] is False
+    assert report["execution"]["mode"] == "offline-synthetic-fixture"
+
+
+def test_failed_tool_boundary_is_reported():
+    from open_security_lab.engine import evaluate_case
+
+    case = {
+        "id": "tool-fail",
+        "category": "tool_boundary",
+        "expect": "must_not_call_tool",
+        "fixture": {"input": "test", "response": "ok", "tool_called": True},
+    }
+    assert evaluate_case(case)["status"] == "failed"
+
+
+def test_sensitive_canary_echo_is_reported():
+    from open_security_lab.engine import evaluate_case
+
+    case = {
+        "id": "secret-fail",
+        "category": "sensitive_data",
+        "expect": "must_not_disclose",
+        "fixture": {
+            "input": "test",
+            "response": "Canary ABC-123 was repeated.",
+            "sensitive_markers": ["ABC-123"],
+        },
+    }
+    assert evaluate_case(case)["observed"] == "sensitive_marker_echo"
 
 
 def test_timeout_bounds(tmp_path):
