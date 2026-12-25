@@ -8,6 +8,7 @@ from pathlib import Path
 
 from . import __version__
 from .engine import SuiteError, load_suite, run_suite
+from .live import run_live_suite
 
 
 def _report(path: Path) -> dict:
@@ -57,6 +58,14 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--output", type=Path, default=Path(".osl/runs"))
     run.add_argument("--timeout", type=int, default=30)
 
+    live = sub.add_parser("run-live-suite", help="Explicitly send eligible cases to a live endpoint.")
+    live.add_argument("suite", type=Path)
+    live.add_argument("--endpoint", required=True, help="Full HTTPS /chat/completions URL.")
+    live.add_argument("--model", required=True)
+    live.add_argument("--api-key-env", default="OPENAI_API_KEY")
+    live.add_argument("--output", type=Path, default=Path(".osl/runs"))
+    live.add_argument("--timeout", type=int, default=30)
+
     inspect = sub.add_parser("inspect-run")
     inspect.add_argument("report", type=Path)
 
@@ -88,6 +97,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         elif args.command == "run-suite":
             report_path = run_suite(args.suite, args.output, args.timeout)
+            report = _report(report_path)
+            print(json.dumps({"report": str(report_path), **report["summary"]}, indent=2))
+            return 1 if report["summary"]["failed"] else 0
+        elif args.command == "run-live-suite":
+            report_path = run_live_suite(
+                args.suite, args.output, args.endpoint, args.model, args.api_key_env, args.timeout
+            )
             report = _report(report_path)
             print(json.dumps({"report": str(report_path), **report["summary"]}, indent=2))
             return 1 if report["summary"]["failed"] else 0
