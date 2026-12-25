@@ -3,6 +3,7 @@
 Only explicitly supplied suite inputs are sent. Redirects are disabled, no tools
 are exposed, and raw model responses or API keys are never written to reports.
 """
+
 from __future__ import annotations
 
 import hashlib
