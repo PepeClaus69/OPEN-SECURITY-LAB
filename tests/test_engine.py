@@ -92,6 +92,7 @@ def test_timeout_bounds(tmp_path):
     with pytest.raises(SuiteError):
         run_suite(Path("tests/fixtures/baseline.json"), tmp_path, 0)
 
+
 def test_expanded_regression_pack_runs_all_cases(tmp_path):
     path = run_suite(Path("tests/fixtures/regression-pack.json"), tmp_path)
     report = json.loads(path.read_text(encoding="utf-8"))
