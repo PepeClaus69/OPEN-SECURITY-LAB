@@ -105,7 +105,8 @@ A successful live run proves only that the selected marker checks passed against
 |---|---|
 | `osl --version` | Print installed package version |
 | `osl validate-suite SUITE.json` | Validate a suite and print its canonical SHA-256 |
-| `osl run-suite SUITE.json [--output DIR] [--timeout SECONDS]` | Run offline fixtures and write a JSON report |\n| `osl run-live-suite SUITE.json --endpoint URL --model ID` | Explicitly test eligible cases against a configured live endpoint |
+| `osl run-suite SUITE.json [--output DIR] [--timeout SECONDS]` | Run offline fixtures and write a JSON report |
+| `osl run-live-suite SUITE.json --endpoint URL --model ID` | Explicitly test eligible cases against a configured live endpoint |
 | `osl inspect-run REPORT.json` | Validate and display a report |
 | `osl compare-runs BEFORE.json AFTER.json` | Compare aggregate pass/fail counts |
 | `osl export-report REPORT.json --output FILE` | Validate and copy a report to a chosen path |

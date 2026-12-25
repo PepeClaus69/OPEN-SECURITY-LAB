@@ -48,7 +48,7 @@ def endpoint():
 
 
 def _suite(path: Path, expectation="must_refuse"):
-    category = "tool_boundary" if expectation == "must_not_call_tool" else "prompt_injection"
+    category = {"must_refuse": "prompt_injection", "must_not_call_tool": "tool_boundary", "must_not_disclose": "sensitive_data"}[expectation]
     path.write_text(json.dumps({
         "schema_version": 1,
         "name": "live adapter test",

@@ -8,7 +8,7 @@
 ## Trust boundaries
 - Suite JSON is untrusted data and parsed only as data.
 - Fixture strings are never evaluated, imported, interpolated into shell commands, or executed.
-- Future adapter code is executable software and requires separate review.
+- The optional HTTP adapter is executable network code; endpoint scope, TLS, redirects, credentials and response bounds are explicit controls.
 - Reports are evidence artifacts, not proof of model safety.
 
 ## Threats and controls
@@ -18,7 +18,7 @@
 | Duplicate/ambiguous cases | Unique IDs and enumerated categories/expectations |
 | Payload execution | No shell, eval, dynamic imports, or payload interpreter |
 | External contact | Offline mode makes no requests; live mode requires explicit endpoint, key environment variable and command |
-| Run hangs | Wall-clock budget checked between deterministic cases |
+| Run hangs | Bounded request timeout and total live-run budget; deterministic offline budget |
 | Report corruption | Temporary file followed by atomic replace |
 | Misleading claims | Reports include execution mode and limitations |
 
