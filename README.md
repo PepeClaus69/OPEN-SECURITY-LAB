@@ -6,7 +6,7 @@ Open Security Lab is designed for engineers who want versioned test cases, deter
 
 ## Current scope
 
-**0.1.x is an offline fixture runner.** It evaluates three explicitly limited predicates:
+**0.1.x is the offline fixture foundation.** It evaluates three explicitly limited predicates:
 
 | Category | Predicate | What is observed |
 |---|---|---|
@@ -125,8 +125,8 @@ The runtime validator is authoritative. The JSON Schema is provided for editor a
 
 ## Engineering design
 
-- No runtime dependencies.
-- No network client or telemetry.
+- No runtime third-party dependencies.
+- Offline mode makes no network requests; the optional live adapter contacts only the endpoint explicitly supplied by the operator. No telemetry.
 - Suite content is data; it is not evaluated as Python, shell, a template, or a dynamic import.
 - Input size, case count, text length, and execution time are bounded.
 - Reports are written through a temporary file and then atomically renamed.

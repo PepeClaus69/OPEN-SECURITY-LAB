@@ -12,7 +12,7 @@ All notable changes are documented here. Dates reflect release publication only 
 - No published release yet.
 
 
-## [0.2.0] - 2026-12-25
+## Unreleased — target 0.2.0
 
 ### Added
 - Explicit opt-in OpenAI-compatible chat-completions adapter for live refusal-marker and synthetic-canary checks.

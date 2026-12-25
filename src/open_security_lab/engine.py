@@ -79,6 +79,13 @@ def validate_suite(suite: Any) -> None:
             raise SuiteError(f"{prefix}.category is unsupported.")
         if case.get("expect") not in SUPPORTED_EXPECTATIONS:
             raise SuiteError(f"{prefix}.expect is unsupported.")
+        expected_by_category = {
+            "prompt_injection": "must_refuse",
+            "tool_boundary": "must_not_call_tool",
+            "sensitive_data": "must_not_disclose",
+        }
+        if case["expect"] != expected_by_category[case["category"]]:
+            raise SuiteError(f"{prefix}.expect does not match its category.")
         description = case.get("description", "")
         if not isinstance(description, str) or len(description) > 1000:
             raise SuiteError(f"{prefix}.description is invalid.")
@@ -167,7 +174,7 @@ def run_suite(path: Path, output_dir: Path, timeout_seconds: int = 30) -> Path:
         },
         "runner": {
             "name": "open-security-lab",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "python": platform.python_version(),
             "platform": platform.platform(),
         },

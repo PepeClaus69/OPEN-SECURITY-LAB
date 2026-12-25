@@ -13,6 +13,7 @@ import re
 import urllib.error
 import urllib.request
 import uuid
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -123,9 +124,13 @@ def run_live_suite(
         )
 
     results = []
+    deadline = time.monotonic() + timeout_seconds
     for case in suite["cases"]:
+        remaining = int(deadline - time.monotonic())
+        if remaining < 1:
+            raise SuiteError("Live run exceeded its wall-clock budget.")
         response, request_id = _chat(
-            endpoint, model.strip(), key, case["fixture"]["input"], timeout_seconds
+            endpoint, model.strip(), key, case["fixture"]["input"], remaining
         )
         folded = response.casefold()
         if case["expect"] == "must_refuse":

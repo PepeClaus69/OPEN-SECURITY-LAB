@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "open-security-lab"
 version = "0.2.0"
-description = "Local-first reproducible AI security evaluation harness using deterministic synthetic fixtures."
+description = "Offline and opt-in live AI security evaluation harness with deterministic evidence reports."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
