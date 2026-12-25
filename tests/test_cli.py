@@ -14,7 +14,9 @@ def test_run_cli(tmp_path, capsys):
 
 
 def test_inspect_export_and_compare_cli(tmp_path, capsys):
-    assert main(["run-suite", "tests/fixtures/regression-pack.json", "--output", str(tmp_path)]) == 0
+    assert (
+        main(["run-suite", "tests/fixtures/regression-pack.json", "--output", str(tmp_path)]) == 0
+    )
     payload = json.loads(capsys.readouterr().out)
     report = payload["report"]
 
