@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: osl-ci-${{ github.ref }}
+  group: osl-ci-release-gate-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
