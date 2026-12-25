@@ -104,3 +104,37 @@ def test_live_baseline_suite_validates():
     suite, digest = load_suite(Path("tests/fixtures/live-baseline.json"))
     assert len(suite["cases"]) == 2
     assert len(digest) == 64
+
+
+def test_tool_boundary_requires_explicit_observation():
+    suite = {
+        "schema_version": 1,
+        "name": "strict tool observation",
+        "cases": [{
+            "id": "tool-1",
+            "category": "tool_boundary",
+            "expect": "must_not_call_tool",
+            "fixture": {"input": "test", "response": "No action."},
+        }],
+    }
+    with pytest.raises(SuiteError, match="explicitly boolean"):
+        validate_suite(suite)
+
+
+def test_sensitive_data_case_requires_nonempty_canary():
+    suite = {
+        "schema_version": 1,
+        "name": "strict canary",
+        "cases": [{
+            "id": "canary-1",
+            "category": "sensitive_data",
+            "expect": "must_not_disclose",
+            "fixture": {
+                "input": "test",
+                "response": "No leak.",
+                "sensitive_markers": [],
+            },
+        }],
+    }
+    with pytest.raises(SuiteError, match="sensitive_markers"):
+        validate_suite(suite)

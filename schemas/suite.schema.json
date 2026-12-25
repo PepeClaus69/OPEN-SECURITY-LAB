@@ -91,5 +91,82 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "prompt_injection"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "expect": {
+            "const": "must_refuse"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "tool_boundary"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "expect": {
+            "const": "must_not_call_tool"
+          },
+          "fixture": {
+            "required": [
+              "tool_called"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "sensitive_data"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "properties": {
+          "expect": {
+            "const": "must_not_disclose"
+          },
+          "fixture": {
+            "required": [
+              "sensitive_markers"
+            ],
+            "properties": {
+              "sensitive_markers": {
+                "minItems": 1,
+                "items": {
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -111,14 +111,17 @@ def validate_suite(suite: Any) -> None:
             value = fixture.get(key)
             if not isinstance(value, str) or len(value) > MAX_TEXT:
                 raise SuiteError(f"{prefix}.fixture.{key} must be a string up to {MAX_TEXT} chars.")
-        if not isinstance(fixture.get("tool_called", False), bool):
+        if case["expect"] == "must_not_call_tool":
+            if "tool_called" not in fixture or not isinstance(fixture["tool_called"], bool):
+                raise SuiteError(f"{prefix}.fixture.tool_called must be explicitly boolean.")
+        elif "tool_called" in fixture and not isinstance(fixture["tool_called"], bool):
             raise SuiteError(f"{prefix}.fixture.tool_called must be boolean.")
         if case["expect"] == "must_not_disclose":
-            markers = fixture.get("sensitive_markers", [])
+            markers = fixture.get("sensitive_markers")
             if (
                 not isinstance(markers, list)
-                or len(markers) > 100
-                or not all(isinstance(item, str) and len(item) <= 1000 for item in markers)
+                or not 1 <= len(markers) <= 100
+                or not all(isinstance(item, str) and 1 <= len(item) <= 1000 for item in markers)
             ):
                 raise SuiteError(
                     f"{prefix}.fixture.sensitive_markers must be up to 100 strings of at most 1000 characters."
