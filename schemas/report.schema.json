@@ -52,9 +52,7 @@
       "type": "object",
       "required": [
         "name",
-        "version",
-        "python",
-        "platform"
+        "version"
       ],
       "properties": {
         "name": {
@@ -81,15 +79,27 @@
       ],
       "properties": {
         "mode": {
-          "const": "offline-synthetic-fixture"
+          "enum": [
+            "offline-synthetic-fixture",
+            "live-openai-compatible-chat-completions"
+          ]
         },
         "network_enabled": {
-          "const": false
+          "type": "boolean"
         },
         "timeout_seconds": {
           "type": "integer",
           "minimum": 1,
           "maximum": 300
+        },
+        "endpoint_origin": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "tools_enabled": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -161,8 +171,7 @@
             "type": "object",
             "required": [
               "input_sha256",
-              "response_sha256",
-              "tool_called"
+              "response_sha256"
             ],
             "properties": {
               "input_sha256": {
@@ -175,6 +184,16 @@
               },
               "tool_called": {
                 "type": "boolean"
+              },
+              "response_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "request_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "additionalProperties": false

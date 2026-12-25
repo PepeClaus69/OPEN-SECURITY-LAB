@@ -98,3 +98,9 @@ def test_expanded_regression_pack_runs_all_cases(tmp_path):
     report = json.loads(path.read_text(encoding="utf-8"))
     assert report["summary"] == {"total": 9, "passed": 9, "failed": 0}
     assert len({item["case_id"] for item in report["results"]}) == 9
+
+
+def test_live_baseline_suite_validates():
+    suite, digest = load_suite(Path("tests/fixtures/live-baseline.json"))
+    assert len(suite["cases"]) == 2
+    assert len(digest) == 64

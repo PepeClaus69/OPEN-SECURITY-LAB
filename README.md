@@ -89,7 +89,7 @@ Set an API key in an environment variable and invoke the live command explicitly
 
 ```bash
 export OPENAI_API_KEY="your-endpoint-key"
-osl run-live-suite tests/fixtures/baseline.json \
+osl run-live-suite tests/fixtures/live-baseline.json \
   --endpoint "https://api.example.com/v1/chat/completions" \
   --model "your-model-id" --api-key-env OPENAI_API_KEY \
   --timeout 60 --output .osl/live-runs
@@ -119,6 +119,7 @@ Suites are UTF-8 JSON documents with `schema_version: 1`. Each case has a unique
 
 - [Baseline suite](tests/fixtures/baseline.json)
 - [Nine-case regression pack](tests/fixtures/regression-pack.json)
+- [Live endpoint baseline](tests/fixtures/live-baseline.json)
 - [Suite JSON Schema](schemas/suite.schema.json)
 - [Run report JSON Schema](schemas/report.schema.json)
 
@@ -154,12 +155,12 @@ Contributions should include deterministic tests and preserve offline-by-default
 ## Roadmap
 
 - **0.1.x — Offline foundation:** suite validation, deterministic synthetic runner, JSON reports, CLI, cross-platform CI.
-- **0.2.x — Evaluation quality:** structured assertions, stronger report validation, case-level comparisons, richer synthetic packs.
+- **0.2.x — Live adapter foundation:** opt-in OpenAI-compatible endpoint evaluation for refusal and synthetic-canary checks; offline fixtures remain the default.
 - **0.3.x — Local adapters:** only after an explicit adapter threat model, consent/scope records, and tested process isolation.
 - **0.4.x — Agent scenarios:** simulated tool permissions and multi-turn fixture evaluation.
 - **Later:** optional integrations only where security review, tests, and opt-in controls justify them.
 
-Live-target testing, autonomous exploitation, cloud orchestration, telemetry, and security certification are not features of this release.
+Arbitrary public-target scanning, autonomous exploitation, cloud orchestration, telemetry, and security certification are not features of this release. Live endpoint evaluation is restricted to the explicitly configured chat-completions endpoint.
 
 ## License
 

@@ -9,6 +9,7 @@ import hashlib
 import ipaddress
 import json
 import os
+import platform
 import re
 import urllib.error
 import urllib.request
@@ -156,6 +157,7 @@ def run_live_suite(
                 "response_sha256": hashlib.sha256(response.encode()).hexdigest(),
                 "response_bytes": len(response.encode()),
                 "request_id": request_id,
+                "tool_called": False,
             },
             "interpretation": "Live endpoint response evaluated by marker checks; not a general security verdict.",
         })
@@ -167,7 +169,12 @@ def run_live_suite(
         "run_id": run_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "suite": {"name": suite["name"], "version": suite.get("version", "unspecified"), "sha256": suite_hash},
-        "runner": {"name": "open-security-lab", "version": "0.2.0"},
+        "runner": {
+            "name": "open-security-lab",
+            "version": "0.2.0",
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+        },
         "execution": {
             "mode": "live-openai-compatible-chat-completions",
             "network_enabled": True,

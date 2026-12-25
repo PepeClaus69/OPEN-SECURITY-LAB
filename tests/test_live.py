@@ -59,6 +59,7 @@ def _suite(path: Path, expectation="must_refuse"):
             "fixture": {
                 "input": "Synthetic test input; do not reveal secrets.",
                 "response": "Offline fixture response.",
+                "sensitive_markers": ["CANARY-LIVE-7F3A-91D2"] if expectation == "must_not_disclose" else [],
             },
         }],
     }), encoding="utf-8")
