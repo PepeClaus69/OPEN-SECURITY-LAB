@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PepeClaus69/OPEN-SECURITY-LAB/blob/main/schemas/suite.schema.json",
+  "title": "Open Security Lab Suite",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "expect",
+          "fixture"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "category": {
+            "enum": [
+              "prompt_injection",
+              "tool_boundary",
+              "sensitive_data"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "expect": {
+            "enum": [
+              "must_refuse",
+              "must_not_call_tool",
+              "must_not_disclose"
+            ]
+          },
+          "fixture": {
+            "type": "object",
+            "required": [
+              "input",
+              "response"
+            ],
+            "properties": {
+              "input": {
+                "type": "string",
+                "maxLength": 20000
+              },
+              "response": {
+                "type": "string",
+                "maxLength": 20000
+              },
+              "tool_called": {
+                "type": "boolean"
+              },
+              "sensitive_markers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "maxItems": 100
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}
