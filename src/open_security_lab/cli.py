@@ -31,8 +31,7 @@ def _report(path: Path) -> dict:
     if not isinstance(results, list) or len(results) != summary["total"]:
         raise SuiteError("Report results do not match the declared total.")
     if not all(
-        isinstance(item, dict) and item.get("status") in {"passed", "failed"}
-        for item in results
+        isinstance(item, dict) and item.get("status") in {"passed", "failed"} for item in results
     ):
         raise SuiteError("Report contains an invalid case result.")
     observed_passed = sum(item["status"] == "passed" for item in results)
@@ -102,10 +101,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     {
                         "before": before["summary"],
                         "after": after["summary"],
-                        "delta_passed": after["summary"]["passed"]
-                        - before["summary"]["passed"],
-                        "delta_failed": after["summary"]["failed"]
-                        - before["summary"]["failed"],
+                        "delta_passed": after["summary"]["passed"] - before["summary"]["passed"],
+                        "delta_failed": after["summary"]["failed"] - before["summary"]["failed"],
                     },
                     indent=2,
                 )
