@@ -165,3 +165,14 @@ Arbitrary public-target scanning, autonomous exploitation, cloud orchestration, 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+---
+
+## Historical account closeout
+
+**Status:** This repository is preserved as a historical source project. The PepeClaus identity was a secondary holiday-alt / holiday-gauntlet campaign identity and is retired as the active creator identity. The creator's primary public identity is [HuffmanMainNode](https://github.com/HuffmanMainNode). This fork is part of a documentation-only transition proposal; it is not a declaration that this repository has been transferred, renamed, archived, or placed under ongoing maintenance.
+
+Repository-specific state at closeout: the project documents v0.2.0 as adding an explicitly opt-in live OpenAI-compatible endpoint adapter while retaining offline fixtures as the default. Its marker-based checks are limited and do not certify a system, establish semantic safety, or execute agent tools. The README's existing platform/CI statements describe the historical source state and should not be read as an endorsement of unsupported CI configurations.
+
+The original PepeClaus roadmap was not fully published as planned. The current independent movement is [GateSmashers](https://github.com/HuffmanMainNode/GateSmashers); it is not represented as a direct code successor to this repository. No direct successor is designated for this repository by this notice. The original source repository remains at its existing URL unless its owner separately approves a transfer or rename. This README does not create a Git transport redirect.

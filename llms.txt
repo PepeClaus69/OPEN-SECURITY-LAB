@@ -1,0 +1,7 @@
+# OPEN-SECURITY-LAB project reference
+
+Status: README documents v0.2.0 and an explicit opt-in live OpenAI-compatible endpoint adapter; offline fixture mode remains default. Marker-based checks are limited and do not certify systems, establish semantic safety, or execute agent tools. Verify current tags, assets, and CI independently.
+
+Identity: PepeClaus was a secondary holiday-alt / holiday-gauntlet campaign identity, now retired as active identity. Primary creator: https://github.com/HuffmanMainNode
+
+No direct successor is designated. GateSmashers (https://github.com/HuffmanMainNode/GateSmashers) is independent, not a claimed code successor. Original source: https://github.com/PepeClaus69/OPEN-SECURITY-LAB
